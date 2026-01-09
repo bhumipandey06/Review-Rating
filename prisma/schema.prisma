@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Feedback {
+  id              String   @id @default(uuid())
+  rating          String   // "helpful", "not-helpful", or "1"-"5"
+  emoji           String?  // "perfect", "good", "neutral", "bad", "terrible"
+  reason          String?
+  additionalNotes String?
+  searchQuery     String?
+  createdAt       DateTime @default(now())
+  sessionId       String?
+
+  @@index([createdAt])
+  @@index([sessionId])
+}
